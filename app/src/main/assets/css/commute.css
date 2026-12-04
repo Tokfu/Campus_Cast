@@ -38,3 +38,16 @@
 .advice-column li:before { content: "•"; margin-right: 9px; color: var(--teal); font-weight: 700; }
 .advice-column small { display: block; margin-top: 13px; color: #879DA5; font-size: 9px; }
 .comparison-callout { margin-top: 14px; padding: 13px 15px; border: 1px solid #D4EAF0; border-radius: 8px; background: #EAF7FC; color: #477683; font-size: 11px; }
+.location-button { display: inline-flex; align-items: center; margin-top: 10px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; background: #F0F8FC; color: var(--teal); font: 600 11px "DM Sans",sans-serif; }
+.location-button:hover { background: var(--teal-soft); }
+.location-button span { margin-right: 6px; font-size: 14px; line-height: 1; }
+.mini-saved { margin: 9px 0 0; color: #7A5F14; font-size: 10px; }
+.commute-map-card { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.commute-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.commute-map-head h2 { margin: 0 14px 0 0; font: 700 18px "Manrope","DM Sans",sans-serif; }
+.route-summary { margin: 0; color: #467380; font-size: 12px; }
+.commute-map { position: relative; z-index: 0; height: 380px; border-radius: 9px; background: #E6F4F8; }
+.map-note { margin: 10px 0 0; padding: 9px 12px; border-radius: 8px; background: #FFF6DB; color: #6B5313; font-size: 11px; }
+.map-pin { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 8px #173B5655; font: 700 12px "DM Sans",sans-serif; }
+.map-pin-origin { background: #36A879; color: #fff; }
+.map-pin-destination { background: #FFB84D; color: var(--ink); }

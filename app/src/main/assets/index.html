@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CampusCast turns local weather into practical school-day advice for students.">
   <title>CampusCast | Student Weather</title>
+  <meta name="theme-color" content="#174C6B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/commute.css">
   <link rel="stylesheet" href="css/preparedness.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="vendor/leaflet/leaflet.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="voice.js" defer></script>
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -35,8 +42,9 @@
   <main class="main-content">
     <div class="topbar">
       <span class="breadcrumb" id="breadcrumb">CampusCast <span>/</span> Today</span>
-      <span class="topbar-meta"><span class="live-dot"></span> Live weather</span>
+      <span class="topbar-meta" id="topbar-meta"><span class="live-dot"></span><span class="live-label" id="live-label">Live weather</span></span>
     </div>
+    <div class="offline-banner" id="offline-banner" role="status" aria-live="polite" hidden>You're offline. Live data can't be loaded right now, so saved data is shown where available. The rest of CampusCast still works.</div>
     <section class="page-section active" id="page-today">
       <div class="page-content home-page">
         <header class="home-intro">
@@ -50,8 +58,10 @@
             <label class="sr-only" for="home-search-input">Find a city or municipality</label>
             <span class="search-icon">⌕</span>
             <input id="home-search-input" type="search" placeholder="Find a city or municipality" value="General Trias" autocomplete="off">
+            <button class="voice-button" id="voice-button" type="button" aria-label="Search by voice" aria-pressed="false" title="Search by voice"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a1 1 0 0 0-2 0 4 4 0 0 1-8 0 1 1 0 0 0-2 0 6 6 0 0 0 5 5.9V20H9.5a1 1 0 0 0 0 2h5a1 1 0 0 0 0-2H13v-2.6a6 6 0 0 0 5-5.9z" fill="currentColor"/></svg></button>
             <button class="button button-primary" type="submit">Search</button>
           </form>
+          <p class="voice-status" id="voice-status" role="status" aria-live="polite" hidden></p>
           <div class="search-results" id="home-search-results" aria-live="polite"></div>
           <p class="search-note">Showing General Trias by default. Search to change location.</p>
         </div>
@@ -110,7 +120,7 @@
           <h1>Commute weather</h1>
           <p>Compare current weather at your starting point and destination.</p>
         </header>
-        <div class="truth-note"><p>Weather is shown for both locations. Route planning and travel times are not available yet.</p></div>
+        <div class="truth-note"><p>Weather is shown for both locations, with a map of the trip. Travel time is a rough driving estimate and does not include traffic.</p></div>
         <section class="commute-grid">
           <article class="route-input-card" id="origin-card">
             <p class="route-kicker"><span class="route-dot origin-dot"></span> Starting point</p>
@@ -119,6 +129,7 @@
               <input id="origin-search-input" type="search" placeholder="Search your starting location" autocomplete="off">
               <button class="button button-primary" type="submit">Search</button>
             </form>
+            <button class="location-button" id="use-location-button" type="button"><span aria-hidden="true">◎</span> Use my current location</button>
             <div class="search-results" id="origin-search-results" aria-live="polite"></div>
             <div class="mini-weather" id="origin-weather"><p class="mini-state">Search for a starting point.</p></div>
           </article>
@@ -133,6 +144,14 @@
             <div class="search-results" id="destination-search-results" aria-live="polite"></div>
             <div class="mini-weather" id="destination-weather"><p class="mini-state">Search for a destination.</p></div>
           </article>
+        </section>
+        <section class="commute-map-card" aria-labelledby="commute-map-title">
+          <div class="commute-map-head">
+            <h2 id="commute-map-title">Route map</h2>
+            <p class="route-summary" id="route-summary" aria-live="polite">Choose a starting point and a destination to see them on the map.</p>
+          </div>
+          <div class="commute-map" id="commute-map" aria-label="Map of your starting point and destination"></div>
+          <p class="map-note" id="map-note" hidden></p>
         </section>
         <section class="commute-summary">
           <div class="section-heading"><h2>Weather tips for your trip</h2></div>

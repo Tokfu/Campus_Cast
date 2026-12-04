@@ -1,6 +1,7 @@
 @media (max-width:1120px) {
     .page-content { padding-right: 30px; padding-left: 30px; }
     .topbar { padding-right: 30px; padding-left: 30px; }
+    .offline-banner { padding-right: 30px; padding-left: 30px; }
     .current-grid { flex-direction: column; }
     .current-card { min-height: 270px; }
     .metric-area { margin: 1.5px; }
@@ -20,6 +21,7 @@
     .main-content { margin-left: 0; }
     .topbar { height: 46px; padding: 0 20px; }
     .topbar-meta { font-size: 10px; }
+    .offline-banner { padding-right: 20px; padding-left: 20px; }
     .page-content { padding: 28px 20px 42px; }
     .home-intro { flex-direction: column; align-items: flex-start; margin-top: 10px; }
     .home-intro > div { margin-right: 0; margin-bottom: 25px; }
@@ -37,6 +39,7 @@
     .day-range h2 { margin-right: 0; margin-bottom: 25px; }
     .range-visual { width: 100%; }
     .commute-grid { flex-direction: column; }
+    .commute-map { height: 300px; }
     .route-middle { flex: 0 0 auto; flex-direction: row; margin: 10px 0; padding: 4px; }
     .route-middle small br { display: none; }
     .advice-columns { flex-direction: column; margin: 0; }
@@ -60,6 +63,7 @@
     .home-intro h1 { font-size: 37px; letter-spacing: -1.1px; }
     .search-form .button { padding: 8px 12px; }
     .search-form input { margin-right: 6px; }
+    .voice-button { width: 36px; height: 36px; margin-right: 6px; }
     .current-top { flex-direction: column; }
     .current-reading { flex-direction: column; align-items: flex-start; }
     .current-symbol { margin-right: 0; margin-bottom: 10px; }

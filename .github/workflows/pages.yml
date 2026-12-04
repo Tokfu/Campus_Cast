@@ -1,0 +1,50 @@
+# Publishes the web app (app/src/main/assets) to GitHub Pages, which serves it over HTTPS.
+# One-time setup in the repository on GitHub:
+#   1. Settings > Pages > Build and deployment > Source: "GitHub Actions"
+#   2. Settings > Secrets and variables > Actions > New repository secret: name CARTO_KEY, value = your CARTO map key
+# After that, every push to main publishes the site at https://<your-user>.github.io/<repo-name>/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # The map key lives only in the repository secret. It is written into config.local.js inside the
+      # build, never committed, and never printed to the log.
+      - name: Write the map key from the secret
+        env:
+          CARTO_KEY: ${{ secrets.CARTO_KEY }}
+        run: |
+          node -e "require('fs').writeFileSync('app/src/main/assets/config.local.js', 'window.CAMPUSCAST_CONFIG = ' + JSON.stringify({ cartoKey: process.env.CARTO_KEY || '' }) + ';\n')"
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the web app
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/src/main/assets
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -13,3 +13,13 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Secrets: never commit these. config.local.js holds the map key (see app/src/main/assets/config.example.js).
+app/src/main/assets/config.local.js
+.env
+.env.*
+*.jks
+*.keystore
+google-services.json
+*.zip
+
